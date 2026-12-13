@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Past Simple Time Machine</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap">
+<style>:root{--ink:#10264a;--bg:#e8f9f1;--paper:#fff;--tq:#1fc9a0;--yl:#ffc233;--or:#ff6b4a;--pu:#2f6fed;--gr:#2f9e44;--rd:#d6335c;
+--disp:'Baloo 2','Poppins',sans-serif;--body:'Nunito','Comic Relief',sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.45}
+h1,h2,h3,h4{font-family:var(--disp);line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0}
+.ic{width:64px;height:64px;flex:none}
+.cover{background:var(--pu);color:#fff;text-align:center;border-radius:0 0 40px 40px;padding-block:28px 0;overflow:hidden}
+.cover h1{font-size:clamp(2.4rem,8vw,4.8rem);letter-spacing:.01em}
+.cover h1 span{display:block;color:var(--yl)}
+.cover .sub{font:600 clamp(1.1rem,3vw,1.5rem)/1.3 var(--disp);margin-top:10px}
+.cast{display:flex;justify-content:center;align-items:flex-end;gap:clamp(4px,2vw,24px);margin-top:18px}
+.cast .bot{width:clamp(80px,16vw,150px)}.cast .buddy{width:clamp(56px,11vw,105px)}.cast .kids{width:clamp(150px,34vw,300px)}
+.cast svg{max-width:100%;min-width:0;flex-shrink:1}
+.pill{display:inline-block;background:var(--yl);color:var(--ink);border:3px solid var(--ink);border-radius:99px;padding:4px 16px;font:600 1rem var(--disp);transform:rotate(-1.5deg)}
+.slogans{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.slogans .pill:nth-child(even){background:#fff;transform:rotate(1.5deg)}
+.say{display:flex;gap:14px;align-items:center;margin:14px 0 18px}
+.say .bot{width:70px;flex:none}
+.say p{background:#fff;border:3px solid var(--ink);border-radius:22px 22px 22px 4px;padding:10px 16px;font-weight:700;min-width:0}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.card,.box{background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:14px}
+.card{background:var(--t);box-shadow:5px 5px 0 var(--c);display:flex;flex-direction:column;gap:8px}
+.card .top{display:flex;gap:10px;align-items:center}
+.card .ic{background:#fff;border-radius:18px;padding:4px;width:62px;height:62px}
+.card h4{font-size:1.15rem;color:var(--ink);min-width:0;overflow-wrap:anywhere}
+.card .ex{background:#fff;border-radius:12px;padding:8px 10px;font-size:.93rem;margin-top:auto}
+.cathead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:26px 0 14px;background:var(--c);color:#fff;border-radius:99px;padding:10px 22px}
+.cathead h3{font-size:1.5rem}.cathead span{font-weight:800}
+button,input,select{font:inherit;color:var(--ink)}
+button{cursor:pointer;border:3px solid var(--ink);border-radius:16px;background:#fff;padding:8px 16px;font-family:var(--disp);font-weight:600}
+button:hover:not(:disabled){background:#fff3c4}
+button:disabled{cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:4px solid var(--or);outline-offset:2px}
+.hud{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--ink);color:#fff;padding-block:8px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.hud .wrap{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;justify-content:space-between}
+.hud nav{display:flex;gap:6px;flex-wrap:wrap}
+.hud nav button{width:38px;height:38px;padding:0;border-radius:50%;border-color:#fff}
+.hud nav button.done{background:var(--yl)}
+.hud strong{font-family:var(--disp);font-size:1.15rem;font-variant-numeric:tabular-nums}
+section{padding-block:34px 6px;scroll-margin-top:60px}
+.mhead{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.mhead h2{font-size:clamp(1.6rem,4.5vw,2.3rem);margin-top:6px}
+.level{background:var(--or);border:3px solid var(--ink);border-radius:99px;padding:2px 14px;font:600 .95rem var(--disp)}
+.status{font:600 1.05rem var(--disp);background:#fff;border-radius:99px;padding:6px 14px}
+.learn{margin-top:12px}.learn.ok,.opt.ok,.m.ok{background:#c9f2cf!important;border-color:var(--gr)}
+.opt.no,.m.no{background:#ffd9e1!important;border-color:var(--rd)}
+.m.sel{background:var(--yl)!important}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.match{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:10px 14px}
+.match>div{display:flex;flex-direction:column;gap:10px;min-width:0}
+.m{display:flex;gap:10px;align-items:center;text-align:left;min-height:72px;width:100%;overflow-wrap:anywhere}
+.m .ic{width:44px;height:44px}
+.def.m{font-family:var(--body);font-weight:700;font-size:.97rem}
+.list{display:grid;gap:12px}
+.two{grid-template-columns:repeat(auto-fit,minmax(310px,1fr))}
+.box h4{font-size:1.1rem;font-weight:600;margin-bottom:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input,select{border:3px solid var(--ink);border-radius:14px;padding:8px 12px;background:#fff;min-width:0;max-width:100%}
+.fb{font-weight:800;min-height:1.4em;margin-top:6px}
+.bank{display:flex;flex-wrap:wrap;gap:8px;background:var(--yl);border:3px dashed var(--ink);border-radius:18px;padding:12px;margin-bottom:14px}
+.bank span{background:#fff;border-radius:99px;padding:3px 12px;font-weight:800}
+.bank span.used{text-decoration:line-through;opacity:.55}
+.opts{display:grid;gap:8px}.opts button{text-align:left}
+.opts.line{display:flex;flex-wrap:wrap}.opts.line button{flex:1}
+.badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px}
+.badge{text-align:center;background:#fff;border:3px dashed #8b86a8;border-radius:20px;padding:10px;color:#6a6488;font:600 .95rem var(--disp)}
+.badge.won{border:3px solid var(--ink);background:var(--yl);color:var(--ink)}
+.badge b{display:block;font-size:1.8rem;line-height:1.2}
+.cert{background:#fff;border:10px double var(--pu);border-radius:26px;padding:26px 16px;text-align:center;display:grid;gap:12px;justify-items:center}
+.cert h3{font-size:clamp(1.7rem,6vw,3rem);color:var(--pu)}
+.cert .bot{width:100px}
+.cert input{font:600 1.5rem var(--disp);text-align:center;width:min(100%,420px);border-width:0 0 3px;border-radius:0}
+.key{background:#fff;border-radius:18px;padding:16px 20px;margin-top:12px}
+.key h4{margin:14px 0 4px}.key h4:first-child{margin-top:0}
+footer{text-align:center;padding-block:34px}
+@media(max-width:480px){body{font-size:16px}.m{flex-direction:column;text-align:center;justify-content:center}.hud nav button{width:32px;height:32px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.cast .bot{animation:hop 3s ease-in-out infinite}@keyframes hop{50%{transform:translateY(-8px)}}}
+.cover{background:#17387a}
+.cover h1 span{color:var(--yl)}
+.cast{gap:clamp(6px,2vw,28px)}
+.cast .mach{width:clamp(90px,22vw,200px)}.cast .bot{width:clamp(70px,15vw,140px)}
+.cast .bot:first-of-type{animation:none}
+.say .bot{width:62px}
+.tip{background:#fff3c9;border:3px solid var(--ink);border-radius:20px;padding:12px 16px;margin:0 0 16px;box-shadow:5px 5px 0 var(--or)}
+.tip h4{font-size:1.2rem;margin-bottom:6px}
+.formula{font:700 1.15rem var(--disp);margin-bottom:8px!important}.formula b{color:var(--or)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:#fff;border:2px solid var(--ink);border-radius:99px;padding:3px 14px;font-weight:700}
+.sub{margin:22px 0 10px;font-size:1.5rem}
+.rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.rule{background:var(--t);border:3px solid var(--ink);border-radius:20px;box-shadow:5px 5px 0 var(--c);overflow:hidden;display:flex;flex-direction:column}
+.rule header{background:var(--c);display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 14px;border-bottom:3px solid var(--ink);font-family:var(--disp)}
+.rule header span{font-weight:700}.rule header b{background:#fff;border:2px solid var(--ink);border-radius:99px;padding:0 12px;font-size:1.05rem;min-width:0;text-align:center}
+.rule h4{font-size:1.1rem;padding:10px 14px 2px}
+.rule .ex{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 14px 12px}
+.rule .ex span{background:#fff;border-radius:12px;padding:4px 8px;font-size:.98rem;overflow-wrap:anywhere}.rule .ex b{color:var(--ink)}
+.rule .note{margin:0 14px 12px;background:#fff;border-radius:12px;padding:6px 10px;font-weight:800;font-size:.92rem}
+.sort{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.sort .box{padding-bottom:10px}
+.verb{font:700 1.6rem var(--disp);background:var(--yl);border:3px solid var(--ink);border-radius:14px;padding:0 16px;display:inline-block}
+.sort .opts.line{display:grid;grid-template-columns:1fr 1fr}.sort .opts.line button{padding:8px 4px;font-size:.95rem}
+.sort .opts button:nth-child(1){background:#dcefff}.sort .opts button:nth-child(2){background:#d6f7ec}.sort .opts button:nth-child(3){background:#ffe3ef}.sort .opts button:nth-child(4){background:#fff2c8}
+.sortkey{margin-bottom:14px}.sortkey span{font-size:.92rem}
+.sortkey .c0{background:#dcefff}.sortkey .c1{background:#d6f7ec}.sortkey .c2{background:#ffe3ef}.sortkey .c3{background:#fff2c8}
+.opts.line button{flex:1 1 64px;min-width:0;padding:8px 6px;text-align:center}
+.base{color:var(--or);font-weight:800}
+.story{background:#fff;border:3px solid var(--ink);border-radius:22px;padding:16px;margin-bottom:18px}
+.story h3{font-size:1.5rem;margin-bottom:6px}.hint{font-weight:800;margin-bottom:8px}
+.story .text{font-size:1.1rem;line-height:2.5}
+.gapw{display:inline-flex;align-items:baseline;gap:4px;white-space:nowrap}
+.gapw input{width:auto;min-width:5em;padding:2px 8px;border-width:0 0 3px;border-radius:6px 6px 0 0;background:#fff3c9;font-weight:800;text-align:center}
+.gapw input.ok{background:#c9f2cf;border-color:var(--gr)}.gapw input.no{background:#ffd9e1;border-color:var(--rd)}
+.gapw small{color:var(--or);font-weight:800}
+.story .row{margin-top:10px}
+.cert .bot{width:90px}
+</style>
+<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+</head>
+<body>
+<header class="cover"><div class="wrap"><span class="pill">English · Class 2 · Regular verbs · Affirmative</span><h1>PAST SIMPLE<span>Time Machine!</span></h1><p class="sub">Jump in with Rex and Tick. Learn the rules, spell the verbs and win your certificate!</p><div class="cast" id="cast"></div></div></header>
+<div class="hud"><div class="wrap"><nav aria-label="Missions" id="navbtns"></nav><strong id="score" style="white-space:pre"></strong></div></div>
+<main class="wrap">
+<div class="say" style="margin-top:24px"><span class="mini"></span><p>Roar! I am <b>Rex</b>, your time-travel guide, and this is <b>Tick</b>. Finish 7 missions to win badges. Right the first time? You win more stars!</p></div>
+<div class="slogans" id="slogans"></div>
+<div id="app"></div>
+<section id="cert"><h2>Your Badges and Certificate</h2><div class="say"><span class="mini"></span><p id="certmsg"></p></div><div class="badges" id="badges"></div><br>
+<div class="cert" id="certbox"><h3>I AM A PAST SIMPLE PRO!</h3><input id="cname" aria-label="Your name" placeholder="Write your name" maxlength="40"></div></section>
+<section id="answers"><h2>Answer Key</h2><p>For teachers. Try the missions first!</p><br><button id="showkey">🔑 Teacher: show the answers</button><div class="key" id="key" hidden></div></section>
+<footer><button id="reset">↺ New pupil: start again</button></footer></main>
+<script>const K='#10264a',Y='#ffc233',O='#ff6b4a',BL='#3ba7ff',MI='#1fc9a0',PK='#ff7eb6',LI='#8bd13a',GR='#3fcf8e',W='#fff';
+const s=(d,f='none',w=3)=>`<path d="${d}" fill="${f}" stroke="${K}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
+const r=(x,y,w,h,f,rx=5)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" stroke="${K}" stroke-width="3"/>`;
+const c=(x,y,rad,f)=>`<circle cx="${x}" cy="${y}" r="${rad}" fill="${f}" stroke="${K}" stroke-width="3"/>`;
+const dot=(x,y,rad=2.4,f=K)=>`<circle cx="${x}" cy="${y}" r="${rad}" fill="${f}"/>`;
+const star=(x,y,k,f=Y)=>`<g transform="translate(${x} ${y}) scale(${k})">${s('M0-10l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z',f,2.5/k)}</g>`;
+// Rex the dinosaur
+function rex(cls='bot'){return `<svg class="${cls}" viewBox="0 0 135 142" role="img" aria-label="Rex, the friendly dinosaur">`+
+s('M98 106q28 0 30-22q-16 8-36 2z',GR)+
+s('M44 20l6-14 6 14zM64 15l6-14 6 14zM84 20l6-14 6 14z',O)+
+r(40,120,20,18,GR,8)+r(70,120,20,18,GR,8)+r(30,60,72,70,GR,32)+
+`<ellipse cx="64" cy="102" rx="22" ry="24" fill="#e1fff0" stroke="${K}" stroke-width="3"/>`+
+s('M101 78l13-6-2 15zM103 96l14-4-4 14z',O)+
+r(28,14,76,58,GR,26)+c(53,41,10,W)+c(80,41,10,W)+dot(55,42,4.6)+dot(82,42,4.6)+dot(57,40,1.5,W)+dot(84,40,1.5,W)+
+`<ellipse cx="40" cy="57" rx="6" ry="4" fill="${PK}"/><ellipse cx="94" cy="57" rx="6" ry="4" fill="${PK}"/>`+s('M55 57q12 11 24 0')+
+s('M34 88q-16 4-14 18')+c(20,108,6.5,GR)+s('M98 88q16-2 20-14')+c(120,68,13,Y)+s('M120 68v-7M120 68l6 3','none',2.5)+`</svg>`}
+// Tick the alarm clock
+function tick(cls='bot'){return `<svg class="${cls}" viewBox="0 0 120 138" role="img" aria-label="Tick, the alarm clock">`+
+s('M60 26V14')+c(30,22,11,Y)+c(90,22,11,Y)+s('M38 108l-8 20M82 108l8 20')+`<ellipse cx="26" cy="130" rx="11" ry="6" fill="${O}" stroke="${K}" stroke-width="3"/><ellipse cx="94" cy="130" rx="11" ry="6" fill="${O}" stroke="${K}" stroke-width="3"/>`+
+c(60,70,46,BL)+c(60,70,37,'#f2fbff')+
+s('M60 38v5M60 97v5M28 70h5M87 70h5')+dot(48,63,3.4)+dot(72,63,3.4)+`<ellipse cx="42" cy="77" rx="5" ry="3.4" fill="${PK}"/><ellipse cx="78" cy="77" rx="5" ry="3.4" fill="${PK}"/>`+s('M51 78q9 9 18 0')+s('M60 70V49')+s('M60 70h14')+c(60,70,3,K)+`</svg>`}
+// time machine
+function machine(){return `<svg class="mach" viewBox="0 0 170 130" aria-hidden="true">`+
+s('M52 46q33-38 66 0z',Y)+s('M22 70l-18-16v42z',MI)+r(20,44,132,58,O,29)+c(86,72,20,'#c9efff')+s('M76 72q10-14 20 0','none',2.5)+dot(86,72,3)+
+r(44,52,18,10,Y,5)+r(110,52,18,10,Y,5)+c(54,108,12,'#52638a')+c(118,108,12,'#52638a')+dot(54,108,4,'#c9d4ee')+dot(118,108,4,'#c9d4ee')+
+s('M128 20l-8 14h8l-6 14 16-18h-9l7-10z',Y,2.5)+star(20,24,.9,MI)+star(150,100,.6,PK)+`</svg>`}
+const RULES=[
+{n:1,title:'Most verbs',rule:'+ -ed',col:'#3ba7ff',tint:'#dcefff',ex:[['walk','walked'],['watch','watched'],['clean','cleaned'],['help','helped']]},
+{n:2,title:'Verbs ending in -e',rule:'+ -d',col:'#1fc9a0',tint:'#d6f7ec',ex:[['live','lived'],['dance','danced'],['arrive','arrived'],['love','loved']]},
+{n:3,title:'Consonant + y',rule:'y → ied',col:'#ff7eb6',tint:'#ffe3ef',ex:[['study','studied'],['cry','cried'],['carry','carried'],['try','tried']]},
+{n:4,title:'Vowel + y',rule:'+ -ed (y stays!)',col:'#8bd13a',tint:'#eefad8',ex:[['play','played'],['enjoy','enjoyed'],['stay','stayed'],['obey','obeyed']]},
+{n:5,title:'Short verbs: consonant + vowel + consonant. Double the last letter!',rule:'double + -ed',col:'#ffc233',tint:'#fff2c8',ex:[['stop','stopped'],['plan','planned'],['hop','hopped'],['drop','dropped']],note:'Do not double w, x, y: snow → snowed, fix → fixed.'},
+{n:6,title:'Two syllables, stress on the FIRST syllable',rule:'+ -ed (no doubling)',col:'#ff6b4a',tint:'#ffe4dc',ex:[['visit','visited'],['open','opened'],['listen','listened'],['offer','offered']]}];
+
+// [question, options, correct index, explanation]
+const T1=[
+['We use the Past Simple for actions that are…',['finished in the past','happening now','planned for tomorrow'],0,'The action is finished.'],
+['Which time expression goes with the Past Simple?',['now','yesterday','next week'],1,'Yesterday is in the past.'],
+['How do we form the Past Simple of regular verbs?',['verb + -ing','will + verb','verb + -ed'],2,'Regular verbs end in -ed in the Past Simple.'],
+['Is the Past Simple different for I, you, he, she, it, we and they?',['Yes, we add -s for he, she and it','No, it is the same for all persons','Yes, we use “was” for I'],1,'It is the same: I walked, he walked, they walked.'],
+['Which affirmative sentence is correct?',['She watch TV last night.','She watches TV last night.','She watched TV last night.'],2,'Last night is in the past, so: watched.'],
+['Which words go with the Past Simple?',['every day, usually','last week, two days ago','at the moment, now'],1,'Last week and two days ago show a finished time.'],
+['The Past Simple of “work” is…',['worked','working','worken'],0,'work + ed = worked.'],
+['In “We played football on Sunday”, the verb is in the…',['Present Simple','Present Continuous','Past Simple'],2,'Played is a Past Simple form.']];
+
+const SPELLQ=[
+['Verbs that end in -e: what do we add?',['-ied','-d only','-ed'],1,'live → lived. We add only -d.'],
+['When do we change y to i and add -ed?',['After a consonant','After a vowel','Always'],0,'study → studied (consonant + y).'],
+['Which verb ends in vowel + y?',['stay','carry','try'],0,'stay has a vowel (a) before y: stayed.'],
+['When do we double the final consonant?',['In every verb with a consonant at the end','In short verbs: consonant + vowel + consonant','In verbs that end in -e'],1,'stop → stopped (c-v-c, one syllable).'],
+['Which letters do we NOT double?',['w, x, y','b, d, p','m, n, t'],0,'snow → snowed, fix → fixed, play → played.'],
+['Why is it “visited” and not “visitted”?',['Because visit is irregular','Because it ends in t','Two syllables, and the stress is on the first one'],2,'In two-syllable verbs with stress on the first syllable we do not double.'],
+['Which verb doubles the final consonant?',['open','stop','snow'],1,'stop → stopped.'],
+['Which past form has a spelling mistake?',['stopped','danced','enjoied'],2,'Vowel + y: the y stays. enjoyed.'],
+['Which past form is correct?',['carryed','carred','carried'],2,'Consonant + y: carry → carried.'],
+['What is the rule for “dance → danced”?',['The verb ends in -e: add -d','Double the consonant','Change y to ied'],0,'dance ends in -e, so we add -d.']];
+
+// [verb, past, category]
+const SORTCATS=['+ed','+d','y → ied','double + ed'];
+const SORT=[['walk','walked',0],['stop','stopped',3],['live','lived',1],['study','studied',2],['play','played',0],['dance','danced',1],['plan','planned',3],['cry','cried',2],['listen','listened',0],['arrive','arrived',1],['hop','hopped',3],['carry','carried',2],['visit','visited',0],['love','loved',1],['try','tried',2],['drop','dropped',3]];
+
+const MC=[
+['Yesterday I ___ my room.',['cleanned','cleaned','cleaneed'],1],
+['We ___ football last Sunday.',['playd','plaied','played'],2],
+['My cousin ___ in Rome last year.',['lived','livd','liveed'],0],
+['He ___ hard for the test.',['studyed','studied','studdied'],1],
+['The car ___ at the red light.',['stoped','stopped','stoppped'],1],
+['We ___ our grandparents last weekend.',['visitted','visitd','visited'],2],
+['The baby ___ all night.',['cryed','cried','cryied'],1],
+['They ___ the door and went in.',['opened','openned','openeed'],0],
+['We ___ the bus at eight o’clock.',['missd','missed','misseed'],1],
+['The dog ___ over the fence.',['jumped','jumpped','jumpd'],0],
+['Tom ___ his mum with the shopping.',['helpped','helpd','helped'],2],
+['The waiter ___ the pizzas to the table.',['carried','carryed','carrid'],0]];
+
+// [sentence, base verb, answer, hint rule]
+const FILL=[
+['Last night I ___ a funny film.','watch','watched','Most verbs: + -ed.'],
+['My sister ___ me with my homework yesterday.','help','helped','Most verbs: + -ed.'],
+['We ___ at the party on Saturday.','dance','danced','The verb ends in -e: + -d.'],
+['He ___ English for two hours.','study','studied','Consonant + y: y → ied.'],
+['The bus ___ in front of the school.','stop','stopped','Short verb (c-v-c): double the last letter.'],
+['They ___ basketball after school.','play','played','Vowel + y: the y stays.'],
+['Mum ___ dinner for the whole family.','cook','cooked','Most verbs: + -ed.'],
+['I ___ a new pizza last weekend.','try','tried','Consonant + y: y → ied.'],
+['The students ___ to the teacher.','listen','listened','Two syllables, stress on the first: no doubling.'],
+['We ___ at the station at six o’clock.','arrive','arrived','The verb ends in -e: + -d.'],
+['The little boy ___ loudly.','cry','cried','Consonant + y: y → ied.'],
+['She ___ a surprise party for her friend.','plan','planned','Short verb (c-v-c): double the last letter.'],
+['Last summer my cousins ___ us in Italy.','visit','visited','Two syllables, stress on the first: no doubling.'],
+['I ___ the concert a lot.','enjoy','enjoyed','Vowel + y: the y stays.']];
+
+const CLOZE1={title:'Mia’s Super Saturday',mode:'brackets',text:`Last Saturday, Mia {celebrate|celebrated} her birthday. In the morning, she {clean|cleaned} her room and {help|helped} her mum in the kitchen. Her friends {arrive|arrived} at four o’clock. They {play|played} games in the garden and {dance|danced} to loud music. Then they {enjoy|enjoyed} a big chocolate cake. Mia {laugh|laughed} a lot and {thank|thanked} everybody for the presents. At eight o’clock, the party {finish|finished}. Mia {love|loved} her special day!`};
+const CLOZE2={title:'A Day at the Castle',mode:'bank',text:`Last summer, my family {visit|visited} a castle in Scotland. We {walk|walked} up a long hill and {stop|stopped} at the top to take photos. I {look|looked} at the old towers and {want|wanted} to explore the dark rooms. A guide {carry|carried} a big lantern, and my brother {try|tried} to count the steps. My parents {plan|planned} a picnic for lunch, and then we {relax|relaxed} in the garden. After lunch, we {wait|waited} for the bus.`};
+
+const FINAL=[
+['Past Simple, affirmative, regular verbs: what is the formula?',['subject + verb + -ing','subject + verb + -ed','subject + will + verb'],1],
+['Which time expression goes with the Past Simple?',['two weeks ago','next Friday','right now'],0],
+['The Past Simple of “love” is…',['lovved','loveed','loved'],2],
+['The Past Simple of “carry” is…',['carried','carryed','carred'],0],
+['The Past Simple of “stop” is…',['stoped','stopped','stopd'],1],
+['The Past Simple of “play” is…',['played','plaied','playd'],0],
+['Yesterday they ___ a new game.',['creatted','created','creatd'],1],
+['Which sentence is correct?',['He studyed hard.','He studdied hard.','He studied hard.'],2],
+['Which verb does NOT double its final consonant?',['plan','open','drop'],1],
+['Last night I ___ my homework before dinner.',['finished','finnished','finishd'],0],
+['She ___ for the bus for ten minutes.',['waitted','waited','waitd'],1],
+['We ___ to music all evening.',['listenned','listend','listened'],2]];
+const SLOGANS=['Look at the last letters!','One rule at a time!','Yesterday, last week, ago!','Spell it, say it, use it!','Every mistake is a clue!'];
+const chipsHTML=a=>`<div class="chips">${a.map(x=>`<span>${x}</span>`).join('')}</div>`;
+const MISSIONS=[
+{t:'Time Rules',b:'Time Traveller',lvl:'Level 1 · Theory',h:'Welcome aboard the time machine! Choose the best answer.',tip:`<h4>Rex’s tip: the Past Simple</h4><p class="formula">I / you / he / she / it / we / they + <b>verb-ed</b></p>${chipsHTML(['yesterday','last night','last week','last year','two days ago','in 2019'])}`},
+{t:'Spelling Lab',b:'Spelling Scientist',lvl:'Level 1 · Theory',h:'Read the six spelling rules. Then answer the questions.'},
+{t:'Sort the Verbs',b:'Verb Sorter',lvl:'Level 2 · Practice',h:'Which rule do we use? Choose a box for each verb.'},
+{t:'Choose the Right Form',b:'Form Finder',lvl:'Level 2 · Practice',h:'Choose the correct Past Simple form.'},
+{t:'Verb in the Gap',b:'Gap Master',lvl:'Level 3 · Write',h:'Write the verb in the Past Simple. Press Enter or Check.'},
+{t:'Story Time',b:'Storyteller',lvl:'Level 3 · Read and write',h:'Read the stories. Write the verbs in the Past Simple.'},
+{t:'Final Time Test',b:'Past Simple Pro',lvl:'Final Challenge',h:'Last mission! You can do it!'}];
+const KEY='past-simple-quest-v1';
+let st={done:{},name:''};
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.done)st=v}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=(q,e=document)=>e.querySelector(q);
+const el=h=>{const d=document.createElement('div');d.innerHTML=h.trim();return d.firstChild};
+const ABC='ABCDEFGH',NM=MISSIONS.length;
+const TOT=Array(NM).fill(0),seen=new Set(),missed={},KEYS=MISSIONS.map(()=>[]);
+const reg=k=>{if(!seen.has(k)){seen.add(k);TOT[+k.split('-')[0]]++}};
+const count=m=>Object.keys(st.done).filter(k=>k.startsWith(m+'-')).length;
+const firsts=m=>Object.entries(st.done).filter(([k,v])=>k.startsWith(m+'-')&&v).length;
+const full=m=>count(m)>=TOT[m];
+const stars=m=>!full(m)?0:firsts(m)/TOT[m]>=.85?3:firsts(m)/TOT[m]>=.6?2:1;
+function win(k){if(!(k in st.done)){st.done[k]=!missed[k];save();hud()}}
+const miss=k=>{missed[k]=true};
+function hud(){const pts=Object.values(st.done).reduce((a,v)=>a+(v?10:5),0);let all=0,total=0;
+MISSIONS.forEach((m,i)=>{const f=full(i);if(f)all++;total+=stars(i);
+$('#st'+i).textContent=f?'🏅 '+'⭐'.repeat(stars(i)):`${count(i)} / ${TOT[i]} done`;$('#nav'+i).classList.toggle('done',f)});
+$('#score').textContent=`⭐ ${total}/${NM*3}   🎯 ${pts} points`;
+$('#badges').innerHTML=MISSIONS.map((m,i)=>`<div class="badge ${full(i)?'won':''}"><b>${full(i)?'🏅':'🔒'}</b>${m.b}</div>`).join('');
+$('#certmsg').textContent=all===NM?`🎉 Fantastic! You finished all ${NM} missions with ${pts} points and ${total} stars!`:`Finish all ${NM} missions to win your certificate. Missions done: ${all} / ${NM}`}
+
+$('#app').innerHTML=MISSIONS.map((m,i)=>`<section id="m${i}"><div class="mhead"><span class="level">${m.lvl}</span><span class="status" id="st${i}"></span></div><h2>Mission ${i+1}: ${m.t}</h2><div class="say"><span class="mini"></span><p>${m.h}</p></div>${m.tip?`<div class="tip">${m.tip}</div>`:''}<div id="a${i}"></div></section>`).join('');
+$('#navbtns').innerHTML=MISSIONS.map((m,i)=>`<button id="nav${i}" aria-label="Go to mission ${i+1}">${i+1}</button>`).join('');
+$('#cast').innerHTML=machine()+rex()+tick();
+document.querySelectorAll('.mini').forEach(e=>e.outerHTML=rex());
+$('#slogans').innerHTML=SLOGANS.map(t=>`<span class="pill">${t}</span>`).join('');
+
+function choices(host,key,opts,right,why,line){reg(key);const box=el(`<div><div class="opts ${line?'line':''}"></div><p class="fb" aria-live="polite"></p></div>`),o=$('.opts',box),fb=$('.fb',box);
+const solve=()=>{[...o.children].forEach((b,i)=>{b.disabled=true;if(i===right)b.classList.add('ok')});fb.textContent='✓ '+why};
+opts.forEach((t,i)=>{const b=el(`<button class="opt">${t}</button>`);b.onclick=()=>{if(i===right){win(key);solve()}else{miss(key);b.classList.add('no');b.disabled=true;fb.textContent='✗ Think again!'}};o.append(b)});
+if(key in st.done)solve();host.append(box)}
+const norm=t=>t.toLowerCase().replace(/[^a-z]/g,'');
+function theory(m,list,hostId){const g=el('<div class="list two"></div>');
+list.forEach(([q,o,a,why],n)=>{const d=el(`<div class="box"><h4>${n+1}. ${q}</h4></div>`);choices(d,`${m}-${n}`,o,a,why);KEYS[m].push(`${q} <b>${o[a]}</b>`);g.append(d)});$(hostId).append(g)}
+
+// 1 theory
+theory(0,T1,'#a0');
+
+// 2 spelling rules
+$('#a1').append(el(`<div class="rules">${RULES.map(r=>`<article class="rule" style="--c:${r.col};--t:${r.tint}"><header><span>Rule ${r.n}</span><b>${r.rule}</b></header><h4>${r.title}</h4><div class="ex">${r.ex.map(e=>`<span>${e[0]} → <b>${e[1]}</b></span>`).join('')}</div>${r.note?`<p class="note">⚠️ ${r.note}</p>`:''}</article>`).join('')}</div>`));
+$('#a1').append(el('<h3 class="sub">Check what you know!</h3>'));theory(1,SPELLQ,'#a1');
+
+// 3 sort the verbs
+const so=el('<div class="list sort"></div>');
+SORT.forEach(([v,p,c],n)=>{const d=el(`<div class="box"><h4><span class="verb">${v}</span></h4></div>`);choices(d,'2-'+n,SORTCATS,c,`${v} → ${p}`,true);KEYS[2].push(`${v} → <b>${p}</b> (${SORTCATS[c]})`);so.append(d)});
+$('#a2').append(el(`<div class="chips sortkey"><span class="c0">+ed = most verbs, vowel + y, two syllables with stress on the first</span><span class="c1">+d = verbs ending in -e</span><span class="c2">y → ied = consonant + y</span><span class="c3">double + ed = short c-v-c verbs</span></div>`),so);
+
+// 4 multiple choice
+const mc=el('<div class="list two"></div>');
+MC.forEach(([q,o,a],n)=>{const d=el(`<div class="box"><h4>${n+1}. ${q.replace('___','_______')}</h4></div>`);choices(d,'3-'+n,o,a,q.replace('___',o[a]),true);KEYS[3].push(q.replace('___','<b>'+o[a]+'</b>'));mc.append(d)});$('#a3').append(mc);
+
+// 5 typed sentences
+function typed(host,key,ans,hint){reg(key);
+const d=el(`<form class="row" autocomplete="off"><input aria-label="Past Simple form" placeholder="Write it here"><button>Check</button><button type="button">💡 Hint</button></form>`),fb=el('<p class="fb" aria-live="polite"></p>'),inp=$('input',d),[ok,hb]=d.querySelectorAll('button');
+const solve=()=>{inp.value=ans;inp.disabled=ok.disabled=hb.disabled=true;fb.textContent='✓ '+hint};
+hb.onclick=()=>{miss(key);fb.textContent=`💡 ${hint} It starts with “${ans[0]}”.`};
+d.onsubmit=e=>{e.preventDefault();const v=norm(inp.value);if(!v)return;if(v===norm(ans)){win(key);solve()}else{miss(key);fb.textContent='✗ Not yet. Check the spelling rule or press Hint.'}};
+host.append(d,fb);if(key in st.done)solve()}
+const fl=el('<div class="list two"></div>');
+FILL.forEach(([q,base,ans,hint],n)=>{const d=el(`<div class="box"><h4>${n+1}. ${q.replace('___','_______')} <span class="base">(${base})</span></h4></div>`);typed(d,'4-'+n,ans,hint);KEYS[4].push(q.replace('___','<b>'+ans+'</b>'));fl.append(d)});$('#a4').append(fl);
+
+// 6 cloze texts
+function cloze(c,idx){const gaps=[...c.text.matchAll(/\{([^|]+)\|([^}]+)\}/g)];let n=0;
+const html=c.text.replace(/\{([^|]+)\|([^}]+)\}/g,(m,b,a)=>{const i=n++;return `<span class="gapw"><input data-i="${i}" data-a="${a}" size="${a.length+1}" aria-label="Gap ${i+1}" autocomplete="off" autocapitalize="off">${c.mode==='brackets'?`<small>(${b})</small>`:''}</span>`});
+const bank=c.mode==='bank'?`<div class="bank">${gaps.map(g=>`<span data-w="${g[1]}">${g[1]}</span>`).join('')}</div>`:'';
+const d=el(`<div class="story"><h3>📖 ${c.title}</h3><p class="hint">${c.mode==='bank'?'Use the verbs in the box. Write them in the Past Simple.':'Write the verb in brackets in the Past Simple.'}</p>${bank}<p class="text">${html}</p><div class="row"><button type="button">✔ Check my answers</button></div><p class="fb" aria-live="polite"></p></div>`);
+const fb=$('.fb',d);
+const test=inp=>{const key=`5-${idx}${inp.dataset.i}`,v=norm(inp.value);if(inp.disabled||!v)return;
+if(v===norm(inp.dataset.a)){win(key);inp.value=inp.dataset.a;inp.disabled=true;inp.classList.remove('no');inp.classList.add('ok');const w=$(`.bank [data-w="${gaps[inp.dataset.i][1]}"]`,d);if(w)w.classList.add('used')}
+else{miss(key);inp.classList.add('no')}};
+d.querySelectorAll('input').forEach(inp=>{reg(`5-${idx}${inp.dataset.i}`);inp.onchange=()=>test(inp);inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();test(inp)}};
+KEYS[5].push(`${idx+1}.${+inp.dataset.i+1} <b>${inp.dataset.a}</b>`)});
+$('.row button',d).onclick=()=>{d.querySelectorAll('input').forEach(test);const left=[...d.querySelectorAll('input')].filter(i=>!i.disabled).length;fb.textContent=left?`${left} gap${left>1?'s':''} to fix. Check the spelling rules!`:'✓ Great! The story is complete.'};
+d.querySelectorAll('input').forEach(inp=>{if((`5-${idx}${inp.dataset.i}`) in st.done){inp.value=inp.dataset.a;inp.disabled=true;inp.classList.add('ok');const w=$(`.bank [data-w="${gaps[inp.dataset.i][1]}"]`,d);if(w)w.classList.add('used')}});
+return d}
+$('#a5').append(cloze(CLOZE1,0),cloze(CLOZE2,1));
+
+// 7 final
+const fn=el('<div class="list two"></div>');
+FINAL.forEach(([q,o,a],n)=>{const d=el(`<div class="box"><h4>${n+1}. ${q.replace('___','_______')}</h4></div>`);choices(d,'6-'+n,o.map((t,i)=>`${ABC[i]}) ${t}`),a,o[a]);KEYS[6].push(`<b>${ABC[a]}</b>. ${o[a]}`);fn.append(d)});$('#a6').append(fn);
+
+$('#cname').value=st.name||'';$('#cname').oninput=e=>{st.name=e.target.value;save()};
+$('#key').innerHTML=MISSIONS.map((m,i)=>`<h4>Mission ${i+1}: ${m.t}</h4><ol>${KEYS[i].map(x=>`<li>${x}</li>`).join('')}</ol>`).join('');
+$('#showkey').onclick=e=>{const k=$('#key');k.hidden=!k.hidden;e.target.textContent=k.hidden?'🔑 Teacher: show the answers':'Hide the answers'};
+let armed=false;$('#reset').onclick=e=>{if(!armed){armed=true;e.target.textContent='Press again to erase all progress';return}st={done:{},name:''};save();try{localStorage.removeItem(KEY)}catch(x){}location.reload()};
+MISSIONS.forEach((m,i)=>$('#nav'+i).onclick=()=>$('#m'+i).scrollIntoView());
+hud();
+
+(()=>{const v=$('#cname').value;$('#certbox').innerHTML=tick()+'<p><b>Certificate of Achievement</b></p><h3>I AM A PAST SIMPLE PRO!</h3><input id="cname" aria-label="Your name" placeholder="Write your name" maxlength="40"><p>I know the rules of the Past Simple.<br>I can spell regular verbs: walked, danced, studied, stopped!</p><p><b>Spell it, say it, use it!</b></p><p>🦖 Rex &nbsp;·&nbsp; ⏰ Tick &nbsp;·&nbsp; Teacher: ____________</p>';$('#cname').value=v;$('#cname').oninput=e=>{st.name=e.target.value;save()}})();
+</script>
+</body>
+</html>
